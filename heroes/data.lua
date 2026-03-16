@@ -2,6 +2,7 @@ Data = {
   mission_selected = false,
   heroes = {},
   barb_gems = {},
+	shaman = nil,
 }
 
 function Data.get_hero(player)

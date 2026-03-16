@@ -11,4 +11,5 @@ heroes.picked_up_reviving_gem        Picked up a reviving gem!
 heroes.picked_up_barbaric_gem[one]   Picked up a barbaric gem! Total: {1}
 heroes.picked_up_barbaric_gem[other] Picked up {0} barbaric gems! Total: {1}
 heroes.collect_n_gems[one]           Collect a barbaric gem to win
-heroes.collect_n_gems[other]           Collect {0} barbaric gems to win
+heroes.collect_n_gems[other]         Collect {0} barbaric gems to win
+heroes.player_revived                A player has been revived!

@@ -1,8 +1,8 @@
 local function load_anim(base_path)
   local anim_table = {}
-  local nesw = "nesw"
+  local faces = "nesw"
   for i=1,4 do
-    for c in nesw:gmatch"." do
+    for c in faces:gmatch"." do
       table.insert(anim_table, kts.Graphic(base_path .. i .. c .. ".bmp", 0, 0, 0))
     end
   end
@@ -30,13 +30,24 @@ Assets = {
 
   a_barbarian = load_anim("assets/barb"), -- Barbarian animation
 
+  a_shaman = load_anim("assets/barb"), -- Barbarian animation
+
   -- a set of barbarian corpses with gems
   t_barb_corpses = {
     get_barb_corpse(1),
     get_barb_corpse(2),
     get_barb_corpse(3),
-    get_barb_corpse(4)
+    get_barb_corpse(4),
   },
+  
+  t_shaman_corpses = {
+    get_barb_corpse(1),
+    get_barb_corpse(2),
+    get_barb_corpse(3),
+    get_barb_corpse(4),
+  },
+  
 
-  s_barb_ugh = kts.Sound("assets/barb_ugh.wav")
+  s_barb_ugh = kts.Sound("assets/barb_ugh.wav"),
+  s_shaman_ugh = kts.Sound("assets/barb_ugh2.wav"),
 }

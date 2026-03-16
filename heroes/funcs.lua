@@ -82,6 +82,32 @@ function Funcs.barb_death()
 	end
 end
 
+function Funcs.shaman_death()
+	Data.shaman = nil
+end
+
+function Funcs.shaman_actions()
+	coroutine.yield(kts.RandomRange(5000, 5000))
+
+	if Data.shaman == nil then return nil end
+
+	local action = kts.RandomRange(1, 2)
+	cxt.actor = Data.shaman
+	if action == 1 then
+		kts.Attractor()
+	elseif action == 2 then
+		kts.TeleportRandom()
+	end
+	return Funcs.shaman_actions()
+end
+
+function Funcs.shaman_move()
+	if Data.shaman == nil then
+		Data.shaman = cxt.actor
+		kts.AddTask(Funcs.shaman_actions)
+	end
+end
+
 function Funcs.on_respawn(player)
   local hero = Data.get_hero(player)
   hero.respawns = hero.respawns + 1
@@ -91,7 +117,7 @@ function Funcs.on_respawn(player)
   assert(hero ~= nil, "An unknown hero have respawned!")
   if hero.has_revive_gem then
     hero.has_revive_gem = false
-		print(" - A player was revived!")
+		kts.PrintLoc("heroes.player_revived")
   else
     kts.EliminatePlayer(player)
   end
@@ -114,6 +140,8 @@ function Funcs.start_heroes()
 	base.i_gem = i_revive_gem --replace old gems with reviving ones
 	local players = kts.GetAllPlayers()
 	base.add_initial_monsters(m_barbarian, Config.barbs_per_player * #players)
+	base.add_initial_monsters(m_shaman, 1)
+	base.add_monster_limit(m_shaman, 1)
   Data.heroes = {}
   Data.barb_gems = {}
 end
