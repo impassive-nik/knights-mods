@@ -12,7 +12,7 @@ barbaric_weapon = kts.ItemType { -- similar to sword but with graphic of an axe
 }
 
 local function snd_barb()
-	kts.PlaySound(cxt.pos, Assets.s_barb_ugh, 9000)
+  kts.PlaySound(cxt.pos, Assets.s_barb_ugh, 9000)
 end
 
 m_barbarian = kts.MonsterType {
