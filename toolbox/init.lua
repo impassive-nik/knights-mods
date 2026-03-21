@@ -1,8 +1,6 @@
 -- Entry point for the toolbox mod --
 
-if mod ~= nil then
-  mod.RegisterMod { name = "toolbox", version = "0.1" }
-end
+mod.RegisterMod { name = "toolbox", version = "0.1" }
 
 dofile("config.lua")
 dofile("menu.lua")

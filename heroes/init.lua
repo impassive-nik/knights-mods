@@ -1,10 +1,8 @@
 -- Init file of "Heroes" mod
 
-if mod ~= nil then
-  mod.RegisterMod { name = "heroes", version = "0.1" }
-  base = require("base")
-  toolbox = require("toolbox")
-end
+mod.RegisterMod { name = "heroes", version = "0.1" }
+base = require("base")
+toolbox = require("toolbox")
 
 dofile("config.lua")
 dofile("data.lua")
